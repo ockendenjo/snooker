@@ -54,6 +54,14 @@ environment: AWS_PROFILE=snooker
 terraform init -backend-config=tfvars/dev.backend.tfvars
 ```
 
+### lint
+
+directory: src
+
+```
+npm run lint
+```
+
 ### plan
 
 directory: stack

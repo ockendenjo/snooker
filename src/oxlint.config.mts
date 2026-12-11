@@ -1,0 +1,40 @@
+import {defineConfig} from "oxlint";
+
+export default defineConfig({
+    plugins: ["typescript"],
+    env: {
+        builtin: true,
+    },
+    categories: {
+        correctness: "error",
+        suspicious: "error",
+        pedantic: "error",
+        perf: "error",
+        style: "error",
+        restriction: "off",
+    },
+    rules: {
+        "typescript/no-extraneous-class": "off",
+        "no-inline-comments": "off",
+        "require-unicode-regexp": "off",
+        "max-lines-per-function": "off",
+        "max-lines": "off",
+        "no-magic-numbers": "off",
+        "sort-keys": "off",
+        "id-length": "off",
+        "max-params": "off",
+        "parameter-properties": "off",
+        "prefer-template": "off",
+        "prefer-destructuring": "off",
+        "new-cap": "off",
+        "sort-imports": "off",
+        "one-var": "off",
+        "max-statements": "off",
+        "func-style": "off",
+        "no-duplicate-imports": ["error", {allowSeparateTypeImports: true}],
+        "no-ternary": "off",
+        "prefer-named-capture-group": "off",
+        "consistent-type-imports": "off",
+        "arrow-body-style": "off",
+    },
+});

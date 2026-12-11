@@ -21,16 +21,16 @@ export class AuthService {
         scope: "openid email profile",
     };
 
-    private readonly _isSignedInSubject = new BehaviorSubject<boolean>(false);
-    public readonly isSignedIn = this._isSignedInSubject.asObservable();
+    private readonly isSignedInSubject = new BehaviorSubject<boolean>(false);
+    public readonly isSignedIn = this.isSignedInSubject.asObservable();
 
     constructor() {
         this.isAuthenticated().then((res) => {
-            this._isSignedInSubject.next(res);
+            this.isSignedInSubject.next(res);
         });
     }
 
-    async getIdTokenAsync(thresholdMs: number = 60_000): Promise<string | null> {
+    async getIdTokenAsync(thresholdMs = 60_000): Promise<string | null> {
         const idToken = this.getIdToken();
         const expiresAtStr = localStorage.getItem("cognito_expires_at");
         const refreshToken = this.getRefreshToken();
@@ -96,7 +96,7 @@ export class AuthService {
         const params = new URLSearchParams({
             grant_type: "authorization_code",
             client_id: this.cognitoConfig.clientId,
-            code: code,
+            code,
             redirect_uri: this.cognitoConfig.redirectUri,
             code_verifier: codeVerifier,
         });
@@ -124,7 +124,7 @@ export class AuthService {
         const expiresAt = Date.now() + tokens.expires_in * 1000;
         localStorage.setItem("cognito_expires_at", expiresAt.toString());
 
-        this._isSignedInSubject.next(true);
+        this.isSignedInSubject.next(true);
     }
 
     getIdToken(): string | null {
@@ -134,10 +134,14 @@ export class AuthService {
     async isAuthenticated(): Promise<boolean> {
         try {
             const token = await this.getIdTokenAsync();
-            if (!token) return false;
+            if (!token) {
+                return false;
+            }
 
             const expiresAt = localStorage.getItem("cognito_expires_at");
-            if (!expiresAt) return false;
+            if (!expiresAt) {
+                return false;
+            }
 
             return Date.now() < parseInt(expiresAt, 10);
         } catch {
@@ -170,7 +174,7 @@ export class AuthService {
             sessionStorage.removeItem(key);
         });
 
-        this._isSignedInSubject.next(false);
+        this.isSignedInSubject.next(false);
     }
 
     private generateCodeVerifier(): string {
