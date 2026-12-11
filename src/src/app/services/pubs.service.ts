@@ -6,8 +6,6 @@ import {Injectable} from "@angular/core";
 export class PubsService {
     private pubs: Pub[] = [];
 
-    constructor() {}
-
     public getPubs(): Promise<Pub[]> {
         if (this.pubs.length > 0) {
             return Promise.resolve(this.pubs);

@@ -47,9 +47,9 @@ export class App implements OnInit, OnDestroy {
     darkModeQuery: MediaQueryList;
     public isDark = false;
 
-    private readonly _mobileQueryListener: () => void;
-    private readonly _darkModeQueryListener: () => void;
-    private readonly _visibilityListener: () => void;
+    private readonly mobileQueryListenerFn: () => void;
+    private readonly darkModeQueryListenerFn: () => void;
+    private readonly visibilityListenerFn: () => void;
 
     constructor(
         changeDetectorRef: ChangeDetectorRef,
@@ -58,17 +58,17 @@ export class App implements OnInit, OnDestroy {
         private readonly updateSvc: UpdateService,
     ) {
         this.mobileQuery = media.matchMedia("(max-width: 600px)");
-        this._mobileQueryListener = () => changeDetectorRef.detectChanges();
-        this.mobileQuery.addEventListener("change", this._mobileQueryListener);
+        this.mobileQueryListenerFn = () => changeDetectorRef.detectChanges();
+        this.mobileQuery.addEventListener("change", this.mobileQueryListenerFn);
 
         this.darkModeQuery = media.matchMedia("(prefers-color-scheme: dark)");
-        this._darkModeQueryListener = () => {
+        this.darkModeQueryListenerFn = () => {
             this.isDark = this.darkModeQuery.matches;
             changeDetectorRef.detectChanges();
         };
-        this.darkModeQuery.addEventListener("change", this._darkModeQueryListener);
+        this.darkModeQuery.addEventListener("change", this.darkModeQueryListenerFn);
 
-        this._visibilityListener = this.visibilityListener.bind(this);
+        this.visibilityListenerFn = this.visibilityListener.bind(this);
     }
 
     public signOut(): void {
@@ -85,16 +85,16 @@ export class App implements OnInit, OnDestroy {
     }
 
     ngOnInit() {
-        document.addEventListener("visibilitychange", this._visibilityListener);
-        window.addEventListener("focus", this._visibilityListener);
+        document.addEventListener("visibilitychange", this.visibilityListenerFn);
+        window.addEventListener("focus", this.visibilityListenerFn);
         this.isDark = this.darkModeQuery.matches;
     }
 
     ngOnDestroy(): void {
-        document.removeEventListener("visibilitychange", this._visibilityListener);
-        window.removeEventListener("focus", this._visibilityListener);
-        this.mobileQuery.removeEventListener("change", this._mobileQueryListener);
-        this.darkModeQuery.removeEventListener("change", this._darkModeQueryListener);
+        document.removeEventListener("visibilitychange", this.visibilityListenerFn);
+        window.removeEventListener("focus", this.visibilityListenerFn);
+        this.mobileQuery.removeEventListener("change", this.mobileQueryListenerFn);
+        this.darkModeQuery.removeEventListener("change", this.darkModeQueryListenerFn);
     }
 
     protected readonly AuthState = AuthState;

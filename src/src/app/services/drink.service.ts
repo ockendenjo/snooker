@@ -18,15 +18,11 @@ export class DrinkService {
     }
 
     public listUnknownDrinks(): Promise<Drink[]> {
-        return this.apiService.get("unknownDrinks").then((j: DrinksFile) => {
-            return j.drinks;
-        });
+        return this.apiService.get("unknownDrinks").then((j: DrinksFile) => j.drinks);
     }
 
     public getDrinksForUser(userID: string): Promise<Drink[]> {
-        return this.apiService.get(`users/${userID}/drinks`).then((j: DrinksFile) => {
-            return j.drinks;
-        });
+        return this.apiService.get(`users/${userID}/drinks`).then((j: DrinksFile) => j.drinks);
     }
 
     public updateDrink(drink: Drink, endOfWord?: boolean, notInWord?: boolean): Promise<void> {
@@ -34,8 +30,12 @@ export class DrinkService {
             userID: drink.userID,
             timestamp: drink.timestamp,
         };
-        if (endOfWord !== undefined) body["endOfWord"] = endOfWord;
-        if (notInWord !== undefined) body["notInWord"] = notInWord;
+        if (endOfWord !== undefined) {
+            body["endOfWord"] = endOfWord;
+        }
+        if (notInWord !== undefined) {
+            body["notInWord"] = notInWord;
+        }
         return this.apiService.send("updateDrink", body);
     }
 
@@ -56,7 +56,7 @@ export class DrinkService {
     }
 }
 
-export type NewDrink = {
+export interface NewDrink {
     timestamp?: string;
     pubName: string;
     camraID?: number;
@@ -67,7 +67,7 @@ export type NewDrink = {
     untappdID?: number;
     with: string;
     notes?: string;
-};
+}
 
 export type Drink = otherDrink | endOfWordDrink;
 
@@ -99,9 +99,9 @@ type endOfWordDrink = baseDrink & {
     wordPoints: number;
 };
 
-type DrinksFile = {
+interface DrinksFile {
     drinks: Drink[];
-};
+}
 
 export interface LoggedDrink {
     cid: string;

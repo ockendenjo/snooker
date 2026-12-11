@@ -32,7 +32,7 @@ export function renderMap(pubs: Pub[], navigateToLog: (pubID: number) => void) {
 
     const mapView = new View({maxZoom: 19});
     mapView.setZoom(10);
-    let map: OLMap;
+    let map: OLMap; // oxlint-disable-line init-declarations
 
     function initialiseMap() {
         map = new OLMap({
@@ -52,7 +52,7 @@ export function renderMap(pubs: Pub[], navigateToLog: (pubID: number) => void) {
             autoPan: true,
         });
 
-        map.on("click", function (e) {
+        map.on("click", (e) => {
             const feature = map.forEachFeatureAtPixel(e.pixel, (f) =>
                 f.getProperties()["pub"] ? f : false,
             );
@@ -97,7 +97,7 @@ function getPopupHTML(pub: Pub): string {
     let html = `<div>${pub.name}</div>`;
 
     if (pub.hasRealAle) {
-        html += `<div>We think this pub serves ${pub.realAles} real ale${pub.realAles == 1 ? "" : "s"}</div>`;
+        html += `<div>We think this pub serves ${pub.realAles} real ale${pub.realAles === 1 ? "" : "s"}</div>`;
     } else {
         html += `<div class="closed">Real ale not available</div>`;
     }

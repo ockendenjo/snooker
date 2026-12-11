@@ -18,7 +18,7 @@ export class SessionService {
     }
 
     private sessionDataInProg = false;
-    private readonly progressCallbacks: Set<(ad: AuthData) => void> = new Set();
+    private readonly progressCallbacks = new Set<(ad: AuthData) => void>();
 
     constructor(
         private readonly apiService: ApiService,
@@ -35,7 +35,7 @@ export class SessionService {
 
     public getSessionData(refresh = false): Promise<SessionData> {
         return this.getAuthData(refresh).then((ad) => {
-            if (ad.state == AuthState.SignedIn) {
+            if (ad.state === AuthState.SignedIn) {
                 return ad.sessionData;
             }
             throw new Error("not signed in");
@@ -116,24 +116,24 @@ export class SessionService {
     }
 }
 
-export type SessionData = {
+export interface SessionData {
     ID: string;
     email: string;
     displayName: string;
     points: number;
     letters: string[];
-};
+}
 
 export type AuthData = NoAuthAuthData | SignedInAuthData;
 
-type NoAuthAuthData = {
+interface NoAuthAuthData {
     state: AuthState.Unknown | AuthState.NoAuth;
-};
+}
 
-type SignedInAuthData = {
+interface SignedInAuthData {
     state: AuthState.SignedIn;
     sessionData: SessionData;
-};
+}
 
 export enum AuthState {
     Unknown = "Unknown",

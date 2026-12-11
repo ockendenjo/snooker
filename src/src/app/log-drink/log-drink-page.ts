@@ -201,8 +201,8 @@ export class LogDrinkPage implements OnInit {
             .then(() => {
                 this.pageState.set(PageState.Saved);
             })
-            .catch((e) => {
-                this.errorStr = e;
+            .catch((err) => {
+                this.errorStr = err;
                 this.pageState.set(PageState.Error);
             });
     }
@@ -315,7 +315,7 @@ export class LogDrinkPage implements OnInit {
         const d = new Date(t);
         const parts = (time as string).split(":");
         if (parts.length === 2) {
-            d.setHours(parseInt(parts[0]), parseInt(parts[1]));
+            d.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10));
         }
 
         return d.toISOString();
