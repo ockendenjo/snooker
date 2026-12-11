@@ -42,7 +42,7 @@ terraform fmt --recursive
 directory: src
 
 ```shell
-npx prettier --write .
+npm run format
 ```
 
 ### init

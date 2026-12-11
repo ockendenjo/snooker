@@ -16,9 +16,7 @@ export class RangeService {
         if (!environment.endDate) {
             return false;
         }
-        const loggingEndDate = new Date(
-            environment.endDate.getTime() + 24 * 60 * 60 * 1000,
-        );
+        const loggingEndDate = new Date(environment.endDate.getTime() + 24 * 60 * 60 * 1000);
         return new Date() > loggingEndDate;
     }
 }

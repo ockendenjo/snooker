@@ -8,15 +8,9 @@ export class UpdateService {
         if (!swUpdate.isEnabled) return;
 
         swUpdate.versionUpdates
-            .pipe(
-                filter(
-                    (e): e is VersionReadyEvent => e.type === "VERSION_READY",
-                ),
-            )
+            .pipe(filter((e): e is VersionReadyEvent => e.type === "VERSION_READY"))
             .subscribe(() => {
-                swUpdate
-                    .activateUpdate()
-                    .then(() => document.location.reload());
+                swUpdate.activateUpdate().then(() => document.location.reload());
             });
 
         swUpdate.unrecoverable.subscribe(() => {

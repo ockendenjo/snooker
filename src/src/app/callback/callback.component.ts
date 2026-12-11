@@ -32,9 +32,7 @@ export class CallbackComponent implements OnInit {
             const errorDescription = searchParams.get("error_description");
 
             if (error) {
-                this.error.set(
-                    `Authentication error: ${error}. ${errorDescription || ""}`,
-                );
+                this.error.set(`Authentication error: ${error}. ${errorDescription || ""}`);
                 this.loading.set(false);
                 return;
             }
@@ -57,9 +55,7 @@ export class CallbackComponent implements OnInit {
             }
         } catch (err) {
             this.error.set(
-                err instanceof Error
-                    ? err.message
-                    : "Failed to process authentication callback",
+                err instanceof Error ? err.message : "Failed to process authentication callback",
             );
             this.loading.set(false);
         }

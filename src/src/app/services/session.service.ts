@@ -25,10 +25,7 @@ export class SessionService {
         private readonly authService: AuthService,
     ) {
         this.authService.isSignedIn.subscribe((signedIn) => {
-            if (
-                !signedIn &&
-                this.authDataSubject.getValue().state === AuthState.SignedIn
-            ) {
+            if (!signedIn && this.authDataSubject.getValue().state === AuthState.SignedIn) {
                 this.authDataSubject.next({state: AuthState.NoAuth});
             }
         });
@@ -101,17 +98,15 @@ export class SessionService {
     }
 
     public setDisplayName(displayName: string): Promise<void> {
-        return this.apiService
-            .send("setDisplayName", {displayName})
-            .then(() => {
-                const current = this.authDataSubject.getValue();
-                if (current.state === AuthState.SignedIn) {
-                    this.authDataSubject.next({
-                        ...current,
-                        sessionData: {...current.sessionData, displayName},
-                    });
-                }
-            });
+        return this.apiService.send("setDisplayName", {displayName}).then(() => {
+            const current = this.authDataSubject.getValue();
+            if (current.state === AuthState.SignedIn) {
+                this.authDataSubject.next({
+                    ...current,
+                    sessionData: {...current.sessionData, displayName},
+                });
+            }
+        });
     }
 
     public deleteAccount(): Promise<void> {

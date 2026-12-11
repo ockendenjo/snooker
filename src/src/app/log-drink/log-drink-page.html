@@ -18,14 +18,9 @@
                 <p>All drinks must be submitted within 24 hours.</p>
 
                 <div class="radios">
-                    <mat-radio-group
-                        aria-label="Select an option"
-                        formControlName="selectWhen"
-                    >
+                    <mat-radio-group aria-label="Select an option" formControlName="selectWhen">
                         <mat-radio-button value="now">Now</mat-radio-button>
-                        <mat-radio-button value="past"
-                            >Within 24 hours</mat-radio-button
-                        >
+                        <mat-radio-button value="past">Within 24 hours</mat-radio-button>
                     </mat-radio-group>
                 </div>
 
@@ -51,23 +46,13 @@
                     <div>
                         <mat-form-field class="full-width">
                             <mat-label>Time</mat-label>
-                            <input
-                                matInput
-                                formControlName="time"
-                                type="time"
-                            />
+                            <input matInput formControlName="time" type="time" />
                         </mat-form-field>
                     </div>
                 }
 
                 <div class="input">
-                    <button
-                        mat-button
-                        type="submit"
-                        [disabled]="whenForm.invalid"
-                    >
-                        Next
-                    </button>
+                    <button mat-button type="submit" [disabled]="whenForm.invalid">Next</button>
                 </div>
             </form>
         }
@@ -129,16 +114,9 @@
             </div>
 
             <div class="row">
-                <button mat-button type="button" (click)="goBackWhen()">
-                    Back
-                </button>
+                <button mat-button type="button" (click)="goBackWhen()">Back</button>
 
-                <button
-                    class="submit"
-                    mat-button
-                    type="submit"
-                    [disabled]="pubForm.invalid"
-                >
+                <button class="submit" mat-button type="submit" [disabled]="pubForm.invalid">
                     Next
                 </button>
             </div>
@@ -168,32 +146,18 @@
             <div>
                 <mat-form-field>
                     <mat-label>ABV</mat-label>
-                    <input
-                        matInput
-                        formControlName="abv"
-                        type="number"
-                        step="0.1"
-                    />
+                    <input matInput formControlName="abv" type="number" step="0.1" />
                 </mat-form-field>
             </div>
 
             <div>
-                <mat-checkbox formControlName="isFoul"
-                    >Drink was spilt</mat-checkbox
-                >
+                <mat-checkbox formControlName="isFoul">Drink was spilt</mat-checkbox>
             </div>
 
             <div class="row">
-                <button mat-button type="button" (click)="goBackPub()">
-                    Back
-                </button>
+                <button mat-button type="button" (click)="goBackPub()">Back</button>
 
-                <button
-                    class="submit"
-                    mat-button
-                    type="submit"
-                    [disabled]="drinkForm.invalid"
-                >
+                <button class="submit" mat-button type="submit" [disabled]="drinkForm.invalid">
                     Next
                 </button>
             </div>
@@ -204,10 +168,7 @@
             <div>
                 <h3>Optional: Extra notes</h3>
                 <mat-form-field>
-                    <mat-label
-                        >Any extra notes? (optional, viewable by
-                        others)</mat-label
-                    >
+                    <mat-label>Any extra notes? (optional, viewable by others)</mat-label>
                     <textarea
                         matInput
                         formControlName="notes"
@@ -219,9 +180,7 @@
 
             <div>
                 <h3>Optional: Rate the pub</h3>
-                <app-rating-control
-                    formControlName="pubRating"
-                ></app-rating-control>
+                <app-rating-control formControlName="pubRating"></app-rating-control>
             </div>
 
             <div>
@@ -229,12 +188,7 @@
                 <p>How much did the beer cost (per pint)?</p>
                 <mat-form-field>
                     <mat-label>Pint cost</mat-label>
-                    <input
-                        matInput
-                        type="number"
-                        step="0.05"
-                        formControlName="price"
-                    />
+                    <input matInput type="number" step="0.05" formControlName="price" />
                 </mat-form-field>
             </div>
 
@@ -243,26 +197,14 @@
                 <p>How many real ales was the pub serving?</p>
                 <mat-form-field>
                     <mat-label>Real ales</mat-label>
-                    <input
-                        matInput
-                        type="number"
-                        step="1"
-                        formControlName="realAles"
-                    />
+                    <input matInput type="number" step="1" formControlName="realAles" />
                 </mat-form-field>
             </div>
 
             <div class="row">
-                <button mat-button type="button" (click)="goBackDrink()">
-                    Back
-                </button>
+                <button mat-button type="button" (click)="goBackDrink()">Back</button>
 
-                <button
-                    class="submit"
-                    mat-button
-                    type="submit"
-                    [disabled]="extraForm.invalid"
-                >
+                <button class="submit" mat-button type="submit" [disabled]="extraForm.invalid">
                     Submit
                 </button>
             </div>
@@ -275,12 +217,7 @@
         <p>Drink logged successfully</p>
 
         <p>
-            <button
-                mat-button
-                type="button"
-                (click)="goAgain()"
-                id="submit-another"
-            >
+            <button mat-button type="button" (click)="goAgain()" id="submit-another">
                 SUBMIT ANOTHER
             </button>
         </p>

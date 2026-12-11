@@ -1,7 +1,6 @@
 @if (!environment.production) {
     <div class="dev-site">
-        This is the development and testing site. Data may be deleted at any
-        time.
+        This is the development and testing site. Data may be deleted at any time.
     </div>
 }
 
@@ -25,17 +24,11 @@
                 </div>
                 <div routerLink="info" routerLinkActive="active">Info</div>
                 <div routerLink="abvs" routerLinkActive="active">ABV table</div>
-                <div routerLink="map" routerLinkActive="active">
-                    Edi Pub Map
-                </div>
+                <div routerLink="map" routerLinkActive="active">Edi Pub Map</div>
 
                 @if (authState() === AuthState.SignedIn) {
-                    <div routerLink="log" routerLinkActive="active">
-                        Log drink
-                    </div>
-                    <div routerLink="profile" routerLinkActive="active">
-                        Profile
-                    </div>
+                    <div routerLink="log" routerLinkActive="active">Log drink</div>
+                    <div routerLink="profile" routerLinkActive="active">Profile</div>
                 }
             </nav>
 
@@ -59,12 +52,7 @@
                 <div class="score-cont"></div>
 
                 <div class="header-center flex-fill">
-                    <img
-                        src="snooker.png"
-                        alt="HBT logo"
-                        routerLink=""
-                        class="home"
-                    />
+                    <img src="snooker.png" alt="HBT logo" routerLink="" class="home" />
                 </div>
 
                 <div class="score-cont" id="total-points">
@@ -75,19 +63,13 @@
 
                 <div class="button-cont">
                     @if (authState() === AuthState.SignedIn) {
-                        <button
-                            mat-icon-button
-                            [matMenuTriggerFor]="menu"
-                            id="account-menu"
-                        >
+                        <button mat-icon-button [matMenuTriggerFor]="menu" id="account-menu">
                             <mat-icon>account_circle</mat-icon>
                         </button>
                     }
 
                     <mat-menu #menu>
-                        <button mat-menu-item (click)="signOut()" id="sign-out">
-                            Sign out
-                        </button>
+                        <button mat-menu-item (click)="signOut()" id="sign-out">Sign out</button>
                     </mat-menu>
                 </div>
             </div>
