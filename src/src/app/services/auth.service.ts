@@ -30,9 +30,7 @@ export class AuthService {
         });
     }
 
-    async getIdTokenAsync(
-        thresholdMs: number = 60_000,
-    ): Promise<string | null> {
+    async getIdTokenAsync(thresholdMs: number = 60_000): Promise<string | null> {
         const idToken = this.getIdToken();
         const expiresAtStr = localStorage.getItem("cognito_expires_at");
         const refreshToken = this.getRefreshToken();
@@ -103,14 +101,11 @@ export class AuthService {
             code_verifier: codeVerifier,
         });
 
-        const response = await fetch(
-            `https://${this.cognitoConfig.domain}/oauth2/token`,
-            {
-                method: "POST",
-                headers: {"Content-Type": "application/x-www-form-urlencoded"},
-                body: params.toString(),
-            },
-        );
+        const response = await fetch(`https://${this.cognitoConfig.domain}/oauth2/token`, {
+            method: "POST",
+            headers: {"Content-Type": "application/x-www-form-urlencoded"},
+            body: params.toString(),
+        });
 
         if (!response.ok) {
             const error = await response.text();
@@ -207,14 +202,11 @@ export class AuthService {
             refresh_token: refreshToken,
         });
 
-        const response = await fetch(
-            `https://${this.cognitoConfig.domain}/oauth2/token`,
-            {
-                method: "POST",
-                headers: {"Content-Type": "application/x-www-form-urlencoded"},
-                body: params.toString(),
-            },
-        );
+        const response = await fetch(`https://${this.cognitoConfig.domain}/oauth2/token`, {
+            method: "POST",
+            headers: {"Content-Type": "application/x-www-form-urlencoded"},
+            body: params.toString(),
+        });
 
         if (!response.ok) {
             const error = await response.text();

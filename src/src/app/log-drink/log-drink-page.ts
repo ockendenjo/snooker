@@ -1,11 +1,6 @@
 import {ChangeDetectorRef, Component, OnInit, signal} from "@angular/core";
 import {ActivatedRoute} from "@angular/router";
-import {
-    FormBuilder,
-    FormGroup,
-    ReactiveFormsModule,
-    Validators,
-} from "@angular/forms";
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
 import {MatButtonModule} from "@angular/material/button";
 import {MatFormFieldModule, MatLabel} from "@angular/material/form-field";
 import {MatInputModule} from "@angular/material/input";
@@ -81,10 +76,7 @@ export class LogDrinkPage implements OnInit {
 
         this.whenForm = this.fb.group({
             selectWhen: ["now"],
-            day_select: [
-                {value: initialDaySelect, disabled: true},
-                Validators.required,
-            ],
+            day_select: [{value: initialDaySelect, disabled: true}, Validators.required],
             time: [{value: "", disabled: true}, Validators.required],
         });
 
@@ -136,10 +128,7 @@ export class LogDrinkPage implements OnInit {
             initialDaySelect = "day1";
         }
         this.day1 = now - dayInMillis;
-        if (
-            environment.startDate &&
-            this.day1 < environment.startDate.getTime()
-        ) {
+        if (environment.startDate && this.day1 < environment.startDate.getTime()) {
             this.day1 = 0;
         }
         return initialDaySelect;
@@ -163,9 +152,7 @@ export class LogDrinkPage implements OnInit {
             return;
         }
         const lower = venue.toLowerCase();
-        this.filteredPubs = this.selectedPubs.filter((s) =>
-            s.name.toLowerCase().includes(lower),
-        );
+        this.filteredPubs = this.selectedPubs.filter((s) => s.name.toLowerCase().includes(lower));
     }
 
     public onPubSelected(pub: Pub | string): void {
@@ -250,9 +237,7 @@ export class LogDrinkPage implements OnInit {
                 this.updateFilteredPubs();
 
                 if (this.pubIDFromRoute !== null) {
-                    const match = this.selectedPubs.find(
-                        (p) => p.camraID === this.pubIDFromRoute,
-                    );
+                    const match = this.selectedPubs.find((p) => p.camraID === this.pubIDFromRoute);
                     if (match) {
                         this.onPubSelected(match);
                     }

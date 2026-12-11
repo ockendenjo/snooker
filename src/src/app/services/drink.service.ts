@@ -24,18 +24,12 @@ export class DrinkService {
     }
 
     public getDrinksForUser(userID: string): Promise<Drink[]> {
-        return this.apiService
-            .get(`users/${userID}/drinks`)
-            .then((j: DrinksFile) => {
-                return j.drinks;
-            });
+        return this.apiService.get(`users/${userID}/drinks`).then((j: DrinksFile) => {
+            return j.drinks;
+        });
     }
 
-    public updateDrink(
-        drink: Drink,
-        endOfWord?: boolean,
-        notInWord?: boolean,
-    ): Promise<void> {
+    public updateDrink(drink: Drink, endOfWord?: boolean, notInWord?: boolean): Promise<void> {
         const body: Record<string, unknown> = {
             userID: drink.userID,
             timestamp: drink.timestamp,

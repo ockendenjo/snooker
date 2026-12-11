@@ -19,9 +19,7 @@ export class BeersService {
     }
 
     public async loadAll(): Promise<Beer[]> {
-        const idxFile = (await fetch("beer/index.json").then((r) =>
-            r.json(),
-        )) as IndexFile;
+        const idxFile = (await fetch("beer/index.json").then((r) => r.json())) as IndexFile;
 
         const promises: Promise<BeerFile>[] = idxFile.files.map((f) => {
             return fetch(`beer/${f}`)

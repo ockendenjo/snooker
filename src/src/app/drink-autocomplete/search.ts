@@ -9,10 +9,7 @@ export function searchBeers(allBeers: Beer[], search: string): Beer[] {
 
     const filtered = allBeers.filter((b) => {
         return parts.every((p) => {
-            return (
-                b.name.toLowerCase().includes(p) ||
-                b.brewery.toLowerCase().includes(p)
-            );
+            return b.name.toLowerCase().includes(p) || b.brewery.toLowerCase().includes(p);
         });
     });
     if (filtered.length > 10) {

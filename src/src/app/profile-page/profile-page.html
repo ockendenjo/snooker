@@ -9,10 +9,7 @@
         }
         @case ("LOADED") {
             <form (submit)="updateDisplayName()" [formGroup]="form">
-                <p>
-                    Set a display name to log a drink - this will appear on the
-                    leaderboard
-                </p>
+                <p>Set a display name to log a drink - this will appear on the leaderboard</p>
 
                 <div>
                     <mat-form-field>
@@ -24,10 +21,7 @@
                             formControlName="displayName"
                         />
                         @if (form.get("displayName")?.hasError("maxlength")) {
-                            <mat-error
-                                >Display name must be 50 characters or
-                                fewer</mat-error
-                            >
+                            <mat-error>Display name must be 50 characters or fewer</mat-error>
                         }
                     </mat-form-field>
                 </div>
@@ -35,10 +29,7 @@
                 <div>
                     <button
                         type="submit"
-                        [disabled]="
-                            formStatus() === 'INVALID' ||
-                            formStatus() === 'DISABLED'
-                        "
+                        [disabled]="formStatus() === 'INVALID' || formStatus() === 'DISABLED'"
                     >
                         Update
                     </button>
@@ -49,8 +40,8 @@
             <h2>Delete account</h2>
 
             <p>
-                Most data will be deleted immediately but some may be retained
-                in backups for up to 14 days
+                Most data will be deleted immediately but some may be retained in backups for up to
+                14 days
             </p>
 
             <p>This action is non-reversible</p>

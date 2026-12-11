@@ -1,33 +1,15 @@
 import {Component, OnInit, Signal, signal} from "@angular/core";
 import {toSignal} from "@angular/core/rxjs-interop";
 import {PageState} from "../page-state";
-import {
-    FormBuilder,
-    FormGroup,
-    FormsModule,
-    ReactiveFormsModule,
-    Validators,
-} from "@angular/forms";
-import {
-    MatError,
-    MatFormField,
-    MatInput,
-    MatLabel,
-} from "@angular/material/input";
+import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
+import {MatError, MatFormField, MatInput, MatLabel} from "@angular/material/input";
 import {MatSnackBar, MatSnackBarConfig} from "@angular/material/snack-bar";
 import {Router} from "@angular/router";
 import {SessionData, SessionService} from "../services/session.service";
 
 @Component({
     selector: "app-profile-page",
-    imports: [
-        FormsModule,
-        MatError,
-        MatFormField,
-        MatInput,
-        MatLabel,
-        ReactiveFormsModule,
-    ],
+    imports: [FormsModule, MatError, MatFormField, MatInput, MatLabel, ReactiveFormsModule],
     templateUrl: "./profile-page.html",
     styleUrl: "./profile-page.scss",
 })
@@ -81,11 +63,7 @@ export class ProfilePage implements OnInit {
         this.sessionSvc
             .setDisplayName(displayName)
             .then(() => {
-                const ref = this.matSnackBar.open(
-                    `Display name updated`,
-                    "Dismiss",
-                    this.config,
-                );
+                const ref = this.matSnackBar.open(`Display name updated`, "Dismiss", this.config);
                 ref.afterDismissed()
                     .pipe()
                     .subscribe(() => {

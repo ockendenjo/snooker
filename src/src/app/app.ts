@@ -1,23 +1,7 @@
-import {
-    ChangeDetectorRef,
-    Component,
-    OnDestroy,
-    OnInit,
-    computed,
-    inject,
-} from "@angular/core";
+import {ChangeDetectorRef, Component, OnDestroy, OnInit, computed, inject} from "@angular/core";
 import {toSignal} from "@angular/core/rxjs-interop";
-import {
-    Router,
-    RouterLink,
-    RouterLinkActive,
-    RouterOutlet,
-} from "@angular/router";
-import {
-    MatSidenav,
-    MatSidenavContainer,
-    MatSidenavContent,
-} from "@angular/material/sidenav";
+import {Router, RouterLink, RouterLinkActive, RouterOutlet} from "@angular/router";
+import {MatSidenav, MatSidenavContainer, MatSidenavContent} from "@angular/material/sidenav";
 import {MediaMatcher} from "@angular/cdk/layout";
 import {MatIconButton} from "@angular/material/button";
 import {MatIcon} from "@angular/material/icon";
@@ -49,10 +33,9 @@ import {gitCount} from "./build";
 })
 export class App implements OnInit, OnDestroy {
     private readonly sessionSvc = inject(SessionService);
-    private readonly authData = toSignal(
-        this.sessionSvc.getAuthDataObservable(),
-        {requireSync: true},
-    );
+    private readonly authData = toSignal(this.sessionSvc.getAuthDataObservable(), {
+        requireSync: true,
+    });
 
     public readonly authState = computed(() => this.authData().state);
     public readonly points = computed(() => {
@@ -83,10 +66,7 @@ export class App implements OnInit, OnDestroy {
             this.isDark = this.darkModeQuery.matches;
             changeDetectorRef.detectChanges();
         };
-        this.darkModeQuery.addEventListener(
-            "change",
-            this._darkModeQueryListener,
-        );
+        this.darkModeQuery.addEventListener("change", this._darkModeQueryListener);
 
         this._visibilityListener = this.visibilityListener.bind(this);
     }
@@ -111,19 +91,10 @@ export class App implements OnInit, OnDestroy {
     }
 
     ngOnDestroy(): void {
-        document.removeEventListener(
-            "visibilitychange",
-            this._visibilityListener,
-        );
+        document.removeEventListener("visibilitychange", this._visibilityListener);
         window.removeEventListener("focus", this._visibilityListener);
-        this.mobileQuery.removeEventListener(
-            "change",
-            this._mobileQueryListener,
-        );
-        this.darkModeQuery.removeEventListener(
-            "change",
-            this._darkModeQueryListener,
-        );
+        this.mobileQuery.removeEventListener("change", this._mobileQueryListener);
+        this.darkModeQuery.removeEventListener("change", this._darkModeQueryListener);
     }
 
     protected readonly AuthState = AuthState;
